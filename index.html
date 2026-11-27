@@ -1,162 +1,93 @@
-Year	Month	Day	Time	End Year	End Month	End Day	End Time	Display Date	Headline	Text	Media	Media Credit	Media Caption	Media Thumbnail	Type	Group	Background								
-									American History Timeline	"A visual exploration of overlapping lifespans of American Presidents, other iconic people, and defining national events.
+	<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Historical Timeline</title>
 
-American frontiersman, wilderness guide, Indian agent, and officer in the United States Army."	https://yt3.googleusercontent.com/ytc/AIdro_m06NxjBoRga5xXDhskPxXm5vb0OPj6D0umJrzjsTOZlbg=s160-c-k-c0x00ffffff-no-rj				title		#9B5D5D								
-1702									x							Other Leaders									
-1702								1580 - 1850	The Voyagers	"The story told in “Voyagers” comes from one of the great but often overlooked chapters in North American history. Beginning in the late 1500s and expanding rapidly during the 1600s and 1700s, the fur trade became the driving force behind European exploration of the continent. What began as a search for valuable beaver pelts soon led French traders, explorers, and voyageurs far beyond the settled regions along the St. Lawrence River. Seeking new trading partners and fresh sources of furs, they traveled ever deeper into the wilderness, following waterways that served as the highways of the era.</p>
+  <!-- Load TimelineJS Default Styles & Script -->
+  <link title="timeline-styles" rel="stylesheet" href="https://cdn.knightlab.com/libs/timeline3/latest/css/timeline.css">
+  <script src="https://cdn.knightlab.com/libs/timeline3/latest/js/timeline.js"></script>
 
-The voyageurs were the muscle behind this vast enterprise. In enormous birchbark canoes, crews of eight to twelve men paddled thousands of miles each season, carrying trade goods westward and returning east with valuable furs. From Montreal, they crossed the Great Lakes, traveled the rugged north shore of Lake Superior, and gathered at Grand Portage, one of the most important trading centers on the continent. A round trip could approach 2,400 miles in a single season.</p>
+  <style>
+    /* Full screen edge-to-edge layout */
+    html, body {
+      height: 100%;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
 
-The fur trade depended heavily on Indigenous nations, whose knowledge of the land, rivers, and trapping grounds made the entire system possible. Ojibwe, Cree, and many other peoples supplied furs, guided traders, and maintained trade networks that stretched deep into the interior. Through these partnerships, Europeans gradually mapped and learned the geography of vast regions that were previously unknown to them.</p>
+    #timeline-embed {
+      width: 100%;
+      height: 100%;
+    }
 
-“Voyagers” celebrates the courage, endurance, and cooperation that opened much of North America to European knowledge, one paddle stroke at a time."	https://www.youtube.com/watch?v=-FtuipAz1v8					Other Leaders 2	#6B4423								
-1706				1790				1706 - 1790	Benjamin Franklin	"Benjamin Franklin (1706 - 1790) was one of the most remarkable men in American history. A printer, writer, inventor, scientist, diplomat, and Founding Father, he seemed to excel at everything he tried. More than most historical figures, Franklin reminds us of the power of curiosity, hard work, and a lifelong desire to learn. </p>
-Born in Boston in 1706, Franklin left home as a teenager and arrived in Philadelphia with little more than ambition and determination. He quickly built a successful printing business and became known for publishing Poor Richard's Almanac, a collection of practical advice and witty sayings that made him famous throughout the American colonies. But Franklin's interests reached far beyond the printing press. He helped establish libraries, organized volunteer fire companies, improved public services, and encouraged education and civic involvement.</p>
-Franklin is perhaps best remembered for his scientific experiments. His studies of electricity, including the famous kite experiment, helped change the world's understanding of lightning and led to inventions such as the lightning rod. His inventive mind also produced practical innovations like bifocal glasses and the Franklin stove.</p>
-As tensions grew between Britain and the American colonies, Franklin became an important voice for independence. He played a key role in securing French support during the Revolutionary War and later helped shape the new nation by signing the Declaration of Independence, the Treaty of Paris, and the United States Constitution.</p>
-No single song can capture everything Benjamin Franklin accomplished. Instead, this song celebrates the curiosity, wisdom, and service that made him one of America's most unforgettable founding fathers."	https://www.youtube.com/watch?v=5qqSkX8r450					Other Leaders	#3B4D59								
-1734				1820				1734 - 1820 	Daniel Boone	"Before we follow Daniel Boone along the rivers and ridges of Northeast Tennessee, it helps to understand why his name still echoes through these mountains more than two centuries later. Few frontier figures are as closely tied to the southern Appalachians as Boone, whose life became a symbol of exploration, courage, and the relentless push westward.</p>
+    /* --- GROUP ROW BACKGROUNDS (Top to Bottom: 0, 1, 2, 3) --- */
+    /* Row 1 & Row 2: Light Yellow */
+    .tl-timegroup-0,
+    .tl-timegroup-1 {
+      background-color: #FFF9C4 !important;
+    }
 
-Born in Pennsylvania in 1734, Boone spent much of his life on the edge of the American frontier. As settlers moved south and west, he hunted, trapped, and explored vast stretches of wilderness that were still largely unknown to European Americans. His travels brought him through the mountains and valleys of present-day Tennessee, North Carolina, and Kentucky, where he learned the land, followed ancient Native American trails, and developed the skills that made him famous.</p>
+    /* Row 3 & Row 4: Light Green */
+    .tl-timegroup-2,
+    .tl-timegroup-3 {
+      background-color: #DCEDC8 !important;
+    }
 
-Boone is best remembered for helping blaze the Wilderness Road through the Cumberland Gap in 1775. That route opened a gateway into Kentucky and helped thousands of settlers move west. Long before roads and railroads crossed these mountains, Boone walked the river valleys, crossed rugged ridges, and camped beside many of the waters that still flow through the region today.</p>
+    /* Group Labels on the Left Edge: Black Text */
+    .tl-timegroup .tl-timegroup-message {
+      color: #000000 !important;
+      font-weight: bold;
+    }
 
-His life was not without hardship. In 1773, his son James was killed during an expedition into Kentucky, a tragedy that deeply affected Boone and his family. Yet he continued exploring and guiding others through the frontier.</p>
+    /* --- EVENT FLAGS (Default & Hover/Active States) --- */
+    /* Default Event Flag: Light neutral tint with Black Text */
+    .tl-timemarker .tl-timemarker-content-container {
+      background-color: rgba(255, 255, 255, 0.85) !important;
+      border-color: #888888 !important;
+    }
 
-Today, from the Watauga and Holston Rivers to the Cumberland Gap and even Boone, North Carolina, reminders of his journeys remain. The rivers, hills, and mountain passes of Appalachia still tell the story of a man whose footsteps helped shape the American frontier."	https://www.youtube.com/watch?v=NV6QbYH40PU					Other Leaders 2	#6B4423								
-1747				1792				1747 - 1792	John Paul Jones	"This song tells the story of John Paul Jones (1747 - 1792), one of the most celebrated figures of the American Revolution and the man often called the ""Father of the American Navy."" Born in Scotland, Jones came to America as a young seaman and offered his maritime skills to the patriot cause when the colonies declared their independence from Great Britain. At a time when the United States had no established navy and little chance of challenging the world's greatest naval power, Jones proved that determination, courage, and leadership could overcome overwhelming odds.</p>
+    .tl-timemarker .tl-timemarker-content-container .tl-timemarker-content .tl-timemarker-text h2.tl-headline,
+    .tl-timemarker .tl-timemarker-content-container .tl-timemarker-content .tl-timemarker-text h2.tl-headline p {
+      color: #000000 !important;
+    }
 
-The lyrics highlight the event that made him a legend: the 1779 battle between his ship, the Bonhomme Richard, and the British warship Serapis. During the fierce fight, Jones is said to have answered a demand for surrender with the famous words, ""I have not yet begun to fight!"" Whether remembered exactly as spoken or not, the phrase has become one of the most enduring expressions of American resolve. His victory shocked Britain and inspired the young nation.</p>
+    /* Hover AND Active (Selected) Event Flag: Black Background with White Text */
+    .tl-timemarker:hover .tl-timemarker-content-container,
+    .tl-timemarker.tl-timemarker-active .tl-timemarker-content-container {
+      background-color: #000000 !important;
+      border-color: #000000 !important;
+    }
 
-Because of his daring leadership, his aggressive naval tactics, and his role in establishing traditions that still influence the U.S. Navy today, Jones earned the title ""Father of the American Navy."" Yet the song also recognizes that history's heroes are often complex. Jones had a fiery temper and became involved in personal controversies and accusations that damaged his reputation. Historians still debate aspects of his character and conduct, reminding us that great achievements and personal flaws can exist in the same person.</p>
+    .tl-timemarker:hover .tl-timemarker-content-container .tl-timemarker-content .tl-timemarker-text h2.tl-headline,
+    .tl-timemarker:hover .tl-timemarker-content-container .tl-timemarker-content .tl-timemarker-text h2.tl-headline p,
+    .tl-timemarker.tl-timemarker-active .tl-timemarker-content-container .tl-timemarker-content .tl-timemarker-text h2.tl-headline,
+    .tl-timemarker.tl-timemarker-active .tl-timemarker-content-container .tl-timemarker-content .tl-timemarker-text h2.tl-headline p {
+      color: #FFFFFF !important;
+    }
+  </style>
+</head>
+<body>
 
-Rather than portraying John Paul Jones as either a flawless hero or a villain, this song presents him as a courageous but imperfect man whose actions helped create a navy and shape a nation. His legacy continues to sail through American history, carried by the sailors who follow in his wake."	https://youtu.be/6m9TgTNjC8k					Other Leaders	#3B4D59								
-1770				1780				1770 - 1780	Watauga Riders	"Long before Tennessee became a state, and even before the United States declared its independence, a small group of determined settlers carved out a community along the banks of the Watauga River in what is now Northeast Tennessee. These pioneers came primarily from Virginia, North Carolina, and Pennsylvania, following wilderness trails through the Appalachian Mountains in search of fertile land, opportunity, and freedom. Drawn by the rich valleys and abundant game of the frontier, they settled in the region around present-day Elizabethton, Johnson City, and Sycamore Shoals.</p>
+  <div id="timeline-embed"></div>
 
-Life on the edge of the frontier was never easy. The settlers lived beyond the established boundaries of the colonies, far from the protection of any government. Surrounded by vast forests, rugged mountains, and the uncertainty of frontier life, they learned to depend on one another. In 1772, faced with the challenge of governing themselves, they created the Watauga Association, one of the earliest examples of self-government west of the Appalachian Mountains. Their agreement established courts, elected officials, and a system of laws to maintain order in a land where no colony officially ruled.</p>
+  <script type="text/javascript">
+    // Replace the URL below with your Google Sheet URL
+   var timeline_url = 'https://docs.google.com/spreadsheets/d/11AVN_GyDTjYXZmsnkIjXTYRWEYUitwGIdalJBgPm3lQ/edit?pli=1&gid=716244667#gid=716244667';
 
-These same valleys would later become the home of the Overmountain Men, whose courage helped turn the tide of the American Revolution at Kings Mountain. The story of the Watauga settlers is one of perseverance, cooperation, and hope. Their legacy lives on in the rivers, hills, and communities of Northeast Tennessee. This ballad remembers those early pioneers whose vision and determination helped shape the future of both Tennessee and a growing nation."	https://www.youtube.com/watch?v=fCiCRvdOJOo					Other Leaders 2	#6B4423								
-1779				1813				1779 - 1813	Zebulon Pike							Other Leaders	#3B4D59								
-1786				1836				1786 - 1836	Davy Crockett	"Buffalo Bill Cody was born in Le Claire, Iowa, in 1846. He lived for several years in his father's hometown in Ontario, Canada before the family returned to the Midwest and settled in the Kansas Territory. He started working at the age of 11, after his father's death, and became a rider for the Pony Express at age 15. During the American Civil War, he served the Union from 1863 to the end of the war in 1865. Later he served as a civilian scout for the U.S. Army during the Indian Wars. While he was initially awarded the Medal of Honor in 1872 for his actions in the Indian Wars, he was among 911 recipients to have the award rescinded in 1917. Congress reinstated the medals for Cody and four other civilian scouts in 1989. He became famous early in his adventures life, through newspaper articles and dime novels.</p>
+    var options = {
+      hash_bookmark: true,
+      initial_zoom: 2
+    };
 
-In 1883, at age 37 he started “Buffalo Bills Wild West”This song is about things he did before that time. I will have another song about his Wild West show."	https://www.youtube.com/watch?v=K3ii8B6RJKo					Other Leaders 2	#6B4423								
-1796				1836				1796 - 1836	James Bowie							Other Leaders	#6B4423								
-1799				1831				1799 - 1831	Jedediah Smith	American clerk, transcontinental pioneer, mountain man, trapper, and explorer who mapped the American West.	https://youtu.be/fCiCRvdOJOo	Westward History	Watch: Jedediah Smith & the Fur Trade Routes			Other Leaders 2	#6B4423								
-1801				1877				1801 - 1877	Brigham Young							Other Leaders	#4A5D4E								
-1804				1806				1804 - 1806	Lewis & Clark Expitition							Other Leaders 2	#6B4423								
-1804				1881				1804 - 1881	Jim Bridger							Other Leaders	#6B4423								
-1809				1868				1809 - 1868	Kit Carson	American frontiersman, wilderness guide, Indian agent, and officer in the United States Army.	https://youtu.be/rmQ3Ste5yrs	American Frontier Stories	Watch: Kit Carson's Expeditions			Other Leaders 2	#6B4423								
-1813				1890				1813 - 1890	Fremont							Other Leaders	#3B4D59								
-1836				1869				1836 - 1869	Oregon Trail							Other Leaders 2	#6B4423								
-1837				1876				1837 - 1876	Wild Bill Hickok							Other Leaders	#6B4423								
-1846				1917				1846 = 1917	Young Bill Cody							Other Leaders 2	#6B4423								
-1883				1917				1883 - 1917	Old Bill Cody – Wild West							Other Leaders	#6B4423								
-1860				1926				1860 - 1926	Annie, Little Sure Shot							Other Leaders 2	#6B4423								
-1867				1879				1867 - 1879	Chisholm Trail							Other Leaders	#6B4423								
-1869								May 10, 1869	Transcontinental Railroad Completed	The Golden Spike ceremony at Promontory Summit, Utah, marks the completion of the continuous railroad line across North America.	https://upload.wikimedia.org/wikipedia/commons/e/e0/East_and_West_Shaking_Hands_at_Laying_Last_Rail.jpg	National Archives	East and West Shaking Hands at Promontory Summit			Major Events	#4A5D4E								
-1700									0							Presidents	#8b0000								
-1700									0							Presidents L2	#3B4D59								
-1732				1799				1732 - 1799	"01 George Washington (1789 -1797)
-"							Presidents	#3B4D59								
-1735				1826				1735 - 1826	02 John Adams (1797 – 1801)							Presidents L2	#3B4D59								
-1743				1826				1743 - 1826	"03 Thomas Jefferson (1801 – 1809)
-"							Presidents	#3B4D59								
-1751				1836				1751 - 1836	04 James Madison (1809 – 1817)							Presidents L2	#3B4D59								
-1758				1831				1758 - 1831	05 James Monroe (1817 – 1825)							Presidents	#3B4D59								
-1767				1848				1767 - 1848	06 John Quincy Adams (1825 – 1829)							Presidents L2	#3B4D59								
-1767				1845				1767 - 1845	07 Andrew Jackson (1829 – 1837)							Presidents	#3B4D59								
-1782				1862				1782 - 1862	08 Martin Van Buren (1837 – 1841)							Presidents L2	#3B4D59								
-1773				1841				1773 - 1841	09 William Henry Harrison (1841)							Presidents	#3B4D59								
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
-																									
+    window.timeline = new TL.Timeline('timeline-embed', timeline_url, options);
+  </script>
+
+</body>
+</html>					
 																									
 																									
 																									
