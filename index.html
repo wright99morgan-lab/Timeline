@@ -1,94 +1,36 @@
-	<!DOCTYPE html>
+		<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Historical Timeline</title>
-
-  <!-- Load TimelineJS Default Styles & Script -->
   <link title="timeline-styles" rel="stylesheet" href="https://cdn.knightlab.com/libs/timeline3/latest/css/timeline.css">
   <script src="https://cdn.knightlab.com/libs/timeline3/latest/js/timeline.js"></script>
-
   <style>
-    /* Full screen edge-to-edge layout */
-    html, body {
-      height: 100%;
-      width: 100%;
-      margin: 0;
-      padding: 0;
-      overflow: hidden;
-    }
-
-    #timeline-embed {
-      width: 100%;
-      height: 100%;
-    }
-
-    /* --- GROUP ROW BACKGROUNDS (Top to Bottom: 0, 1, 2, 3) --- */
-    /* Row 1 & Row 2: Light Yellow */
-    .tl-timegroup-0,
-    .tl-timegroup-1 {
-      background-color: #FFF9C4 !important;
-    }
-
-    /* Row 3 & Row 4: Light Green */
-    .tl-timegroup-2,
-    .tl-timegroup-3 {
-      background-color: #DCEDC8 !important;
-    }
-
-    /* Group Labels on the Left Edge: Black Text */
-    .tl-timegroup .tl-timegroup-message {
-      color: #000000 !important;
-      font-weight: bold;
-    }
-
-    /* --- EVENT FLAGS (Default & Hover/Active States) --- */
-    /* Default Event Flag: Light neutral tint with Black Text */
-    .tl-timemarker .tl-timemarker-content-container {
-      background-color: rgba(255, 255, 255, 0.85) !important;
-      border-color: #888888 !important;
-    }
-
+    html, body { height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden; }
+    #timeline-embed { width: 100%; height: 100%; }
+    .tl-timegroup-0, .tl-timegroup-1 { background-color: #FFF9C4 !important; }
+    .tl-timegroup-2, .tl-timegroup-3 { background-color: #DCEDC8 !important; }
+    .tl-timegroup .tl-timegroup-message { color: #000000 !important; font-weight: bold; }
+    .tl-timemarker .tl-timemarker-content-container { background-color: rgba(255, 255, 255, 0.85) !important; border-color: #888888 !important; }
     .tl-timemarker .tl-timemarker-content-container .tl-timemarker-content .tl-timemarker-text h2.tl-headline,
-    .tl-timemarker .tl-timemarker-content-container .tl-timemarker-content .tl-timemarker-text h2.tl-headline p {
-      color: #000000 !important;
-    }
-
-    /* Hover AND Active (Selected) Event Flag: Black Background with White Text */
+    .tl-timemarker .tl-timemarker-content-container .tl-timemarker-content .tl-timemarker-text h2.tl-headline p { color: #000000 !important; }
     .tl-timemarker:hover .tl-timemarker-content-container,
-    .tl-timemarker.tl-timemarker-active .tl-timemarker-content-container {
-      background-color: #000000 !important;
-      border-color: #000000 !important;
-    }
-
+    .tl-timemarker.tl-timemarker-active .tl-timemarker-content-container { background-color: #000000 !important; border-color: #000000 !important; }
     .tl-timemarker:hover .tl-timemarker-content-container .tl-timemarker-content .tl-timemarker-text h2.tl-headline,
     .tl-timemarker:hover .tl-timemarker-content-container .tl-timemarker-content .tl-timemarker-text h2.tl-headline p,
     .tl-timemarker.tl-timemarker-active .tl-timemarker-content-container .tl-timemarker-content .tl-timemarker-text h2.tl-headline,
-    .tl-timemarker.tl-timemarker-active .tl-timemarker-content-container .tl-timemarker-content .tl-timemarker-text h2.tl-headline p {
-      color: #FFFFFF !important;
-    }
+    .tl-timemarker.tl-timemarker-active .tl-timemarker-content-container .tl-timemarker-content .tl-timemarker-text h2.tl-headline p { color: #FFFFFF !important; }
   </style>
 </head>
 <body>
-
   <div id="timeline-embed"></div>
-
   <script type="text/javascript">
-    // Replace the URL below with your Google Sheet URL
-   var timeline_url = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSUrsQ9UUWMtL0EnaMSl4SibGUPX2_oecp-GhA7mmZoZZSsBr1co0hFGzGF35y7LDT4V1GSXP5GcDX_/pubhtml;
-
-    var options = {
-      hash_bookmark: true,
-      initial_zoom: 2
-    };
-
-    window.timeline = new TL.Timeline('timeline-embed', timeline_url, options);
+    var timeline_url = 'https://docs.google.com/spreadsheets/d/11AVN_GyDTjYXZmsnkIjXTYRWEYUitwGIdalJBgPm3lQ/edit';
+    window.timeline = new TL.Timeline('timeline-embed', timeline_url, { hash_bookmark: true, initial_zoom: 2 });
   </script>
-
 </body>
-</html>					
-																									
+</html>																		
 																									
 																									
 																									
