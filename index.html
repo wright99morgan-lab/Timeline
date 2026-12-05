@@ -1,4 +1,4 @@
-		<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -9,8 +9,6 @@
   <style>
     html, body { height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden; }
     #timeline-embed { width: 100%; height: 100%; }
-    .tl-timegroup-0, .tl-timegroup-1 { background-color: #FFF9C4 !important; }
-    .tl-timegroup-2, .tl-timegroup-3 { background-color: #DCEDC8 !important; }
     .tl-timegroup .tl-timegroup-message { color: #000000 !important; font-weight: bold; }
     .tl-timemarker .tl-timemarker-content-container { background-color: rgba(255, 255, 255, 0.85) !important; border-color: #888888 !important; }
     .tl-timemarker .tl-timemarker-content-container .tl-timemarker-content .tl-timemarker-text h2.tl-headline,
@@ -26,11 +24,17 @@
 <body>
   <div id="timeline-embed"></div>
   <script type="text/javascript">
-  var timeline_url = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSUrsQ9UUWMtL0EnaMSl4SibGUPX2_oecp-GhA7mmZoZZSsBr1co0hFGzGF35y7LDT4V1GSXP5GcDX_/pubhtml';
-    window.timeline = new TL.Timeline('timeline-embed', timeline_url, { hash_bookmark: true, initial_zoom: 2 });
+    var timeline_url = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSUrsQ9UUWMtL0EnaMSl4SibGUPX2_oecp-GhA7mmZoZZSsBr1co0hFGzGF35y7LDT4V1GSXP5GcDX_/pubhtml';
+    var options = {
+      hash_bookmark: true,
+      initial_zoom: 3,
+      timenav_height: 210,
+      timenav_height_min: 180
+    };
+    window.timeline = new TL.Timeline('timeline-embed', timeline_url, options);
   </script>
 </body>
-</html>																		
+</html>																
 																									
 																									
 																									
